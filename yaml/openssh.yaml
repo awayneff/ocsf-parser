@@ -288,5 +288,5 @@ events:
     activity_id: 99
     type_uid: 400799
     slots:
-      - { index: 0, type: ip, to: src_endpoint.ip }
-      - { index: 1, type: hostname, to: src_endpoint.hostname }
+      - { index: 0, type: hostname, to: src_endpoint.hostname }
+      - { index: 1, type: ip, to: src_endpoint.ip }
