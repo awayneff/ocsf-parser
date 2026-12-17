@@ -7,7 +7,6 @@ from datetime import UTC, datetime
 
 import yaml
 
-
 with open("yaml/openssh.yaml", "r", encoding="utf-8") as f:
     openssh_yaml = yaml.safe_load(f)["events"]
 
@@ -54,7 +53,7 @@ def extract_specs():
     specs = {}
     for eid, spec in openssh_yaml.items():
         specs[eid] = {**spec, "regex": event_template_to_regex(spec["event_template"])}
-
+    return specs
 
 def extract_slots(spec: dict, groups: tuple) -> dict:
     out = {}
