@@ -3,6 +3,8 @@
 Maps log lines to OCSF events using YAML templates.
 Currently implemented only for OpenSSH logs.
 
+The tests are bundled – 11 "golden" pairs and 11 normalized events against OCSF official validate API.
+
 ## Usage
 
 ### Single normalization

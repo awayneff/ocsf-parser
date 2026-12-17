@@ -55,6 +55,7 @@ def extract_specs():
         specs[eid] = {**spec, "regex": event_template_to_regex(spec["event_template"])}
     return specs
 
+
 def extract_slots(spec: dict, groups: tuple) -> dict:
     out = {}
     for slot in spec.get("slots", []):
