@@ -35,3 +35,6 @@ to_json(normalized, file_path="_json/openssh_normalized.json")
 - `yaml/openssh.yaml` — event templates and field mappings
 - `src/ocsf_parser/normalizer.py` — template matching and normalization
 - `src/ocsf_parser/parser.py` — log reader (_not implemented_)
+
+## Things to keep in mind
+The time field is not being parsed if not specified explicitly on normalize() call.
