@@ -1,0 +1,292 @@
+events:
+  E1:
+    event_id: E1
+    event_template: "Accepted password for <*> from <*> port <*> ssh2"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 1
+    type_uid: 300201
+    slots:
+      - { index: 0, type: username, to: actor.user.name }
+      - { index: 1, type: ip, to: src_endpoint.ip }
+      - { index: 2, type: port, to: src_endpoint.port }
+
+  E2:
+    event_id: E2
+    event_template: "Connection closed by <*> [preauth]"
+    class_uid: 4007
+    category_uid: 4
+    activity_id: 2
+    type_uid: 400702
+    slots:
+      - { index: 0, type: ip, to: src_endpoint.ip }
+
+  E3:
+    event_id: E3
+    event_template: "Did not receive identification string from <*>"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 1
+    type_uid: 300201
+    slots:
+      - { index: 0, type: ip, to: src_endpoint.ip }
+
+  E4:
+    event_id: E4
+    event_template: "Disconnecting: Too many authentication failures for admin [preauth]"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 6
+    type_uid: 300206
+
+  E5:
+    event_id: E5
+    event_template: "Disconnecting: Too many authentication failures for root [preauth]"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 6
+    type_uid: 300206
+
+  E6:
+    event_id: E6
+    event_template: "error: Received disconnect from <*>: <*>: com.jcraft.jsch.JSchException: Auth fail [preauth]"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 1
+    type_uid: 300201
+    slots:
+      - { index: 0, type: ip, to: src_endpoint.ip }
+      - { index: 0, type: ip, to: status_code }
+
+  E7:
+    event_id: E7
+    event_template: "error: Received disconnect from <*>: <*>: No more user authentication methods available. [preauth]"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 1
+    type_uid: 300201
+    slots:
+      - { index: 0, type: ip, to: src_endpoint.ip }
+      - { index: 0, type: ip, to: status_code }
+
+  E8:
+    event_id: E8
+    event_template: "Failed none for invalid user <*> from <*> port <*> ssh2"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 1
+    type_uid: 300201
+    slots:
+      - { index: 0, type: username, to: actor.user.name }
+      - { index: 1, type: ip, to: src_endpoint.ip }
+      - { index: 2, type: port, to: src_endpoint.port }
+
+  E9:
+    event_id: E9
+    event_template: "Failed password for <*> from <*> port <*> ssh2"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 1
+    type_uid: 300201
+    slots:
+      - { index: 0, type: username, to: actor.user.name }
+      - { index: 1, type: ip, to: src_endpoint.ip }
+      - { index: 2, type: port, to: src_endpoint.port }
+
+  E10:
+    event_id: E10
+    event_template: "Failed password for invalid user <*> from <*> port <*> ssh2"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 1
+    type_uid: 300201
+    slots:
+      - { index: 0, type: username, to: actor.user.name }
+      - { index: 1, type: ip, to: src_endpoint.ip }
+      - { index: 2, type: port, to: src_endpoint.port }
+
+  E11:
+    event_id: E11
+    event_template: "fatal: Write failed: Connection reset by peer [preauth]"
+    class_uid: 4007
+    category_uid: 4
+    activity_id: 3
+    type_uid: 400703
+
+  E12:
+    event_id: E12
+    event_template: "input_userauth_request: invalid user <*> [preauth]"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 6
+    type_uid: 300206
+    slots:
+      - { index: 0, type: username, to: actor.user.name }
+
+  E13:
+    event_id: E13
+    event_template: "Invalid user <*> from <*>"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 1
+    type_uid: 300201
+    slots:
+      - { index: 0, type: username, to: actor.user.name }
+      - { index: 1, type: ip, to: src_endpoint.ip }
+
+  E14:
+    event_id: E14
+    event_template: "message repeated <*> times: [ Failed password for root from <*> port <*>]"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 1
+    type_uid: 300201
+    slots:
+      - { index: 0, type: number, to: count }
+      - { index: 1, type: ip, to: src_endpoint.ip }
+      - { index: 1, type: ip, to: src_endpoint.port }
+
+  E15:
+    event_id: E15
+    event_template: "PAM <*> more authentication failure; logname= uid=<*> euid=<*> tty=ssh ruser= rhost=<*>"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 1
+    type_uid: 300201
+    slots:
+      - { index: 0, type: number, to: count }
+      - { index: 1, type: number, to: actor.user.uid }
+      - { index: 2, type: number, to: _ }
+      - { index: 3, type: ip, to: src_endpoint.ip }
+
+  E16:
+    event_id: E16
+    event_template: "PAM <*> more authentication failures; logname= uid=<*> euid=<*> tty=ssh ruser= rhost=<*>"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 1
+    type_uid: 300201
+    slots:
+      - { index: 0, type: number, to: count }
+      - { index: 1, type: number, to: actor.user.uid }
+      - { index: 2, type: number, to: _ }
+      - { index: 3, type: ip, to: src_endpoint.ip }
+
+  E17:
+    event_id: E17
+    event_template: "PAM <*> more authentication failures; logname= uid=<*> euid=<*> tty=ssh ruser= rhost=<*>  user=root"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 1
+    type_uid: 300201
+    slots:
+      - { index: 0, type: number, to: count }
+      - { index: 1, type: number, to: actor.user.uid }
+      - { index: 2, type: number, to: _ }
+      - { index: 3, type: ip, to: src_endpoint.ip }
+
+  E18:
+    event_id: E18
+    event_template: "PAM service(sshd) ignoring max retries; <*> > <*>"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 1
+    type_uid: 300201
+
+  E19:
+    event_id: E19
+    event_template: "pam_unix(sshd:auth): authentication failure; logname= uid=<*> euid=<*> tty=ssh ruser= rhost=<*>"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 1
+    type_uid: 300201
+    slots:
+      - { index: 0, type: number, to: actor.user.uid }
+      - { index: 1, type: number, to: _ }
+      - { index: 2, type: ip, to: src_endpoint.ip }
+
+  E20:
+    event_id: E20
+    event_template: "pam_unix(sshd:auth): authentication failure; logname= uid=<*> euid=<*> tty=ssh ruser= rhost=<*> user=<*>"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 1
+    type_uid: 300201
+    slots:
+      - { index: 0, type: number, to: actor.user.uid }
+      - { index: 1, type: number, to: _ }
+      - { index: 2, type: ip, to: src_endpoint.ip }
+      - { index: 3, type: number, to: actor.user.name }
+
+  E21:
+    event_id: E21
+    event_template: "pam_unix(sshd:auth): check pass; user unknown"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 1
+    type_uid: 300201
+
+  E22:
+    event_id: E22
+    event_template: "pam_unix(sshd:session): session closed for user <*>"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 2
+    type_uid: 300202
+    slots:
+      - { index: 0, type: number, to: actor.user.name }
+
+  E23:
+    event_id: E23
+    event_template: "pam_unix(sshd:session): session opened for user <*> by (uid=<*>)"
+    class_uid: 3002
+    category_uid: 3
+    activity_id: 2
+    type_uid: 300202
+    slots:
+      - { index: 0, type: number, to: actor.user.name }
+      - { index: 1, type: number, to: actor.user.uid }
+
+  E24:
+    event_id: E24
+    event_template: "Received disconnect from <*>: <*>: Bye Bye [preauth]"
+    class_uid: 4007
+    category_uid: 4
+    activity_id: 2
+    type_uid: 400702
+    slots:
+      - { index: 0, type: ip, to: src_endpoint.ip }
+      - { index: 1, type: ip, to: status_code }
+
+  E25:
+    event_id: E25
+    event_template: "Received disconnect from <*>: <*>: Closed due to user request. [preauth]"
+    class_uid: 4007
+    category_uid: 4
+    activity_id: 2
+    type_uid: 400702
+    slots:
+      - { index: 0, type: ip, to: src_endpoint.ip }
+      - { index: 1, type: ip, to: status_code }
+
+  E26:
+    event_id: E26
+    event_template: "Received disconnect from <*>: <*>: disconnected by user"
+    class_uid: 4007
+    category_uid: 4
+    activity_id: 2
+    type_uid: 400702
+    slots:
+      - { index: 0, type: ip, to: src_endpoint.ip }
+      - { index: 1, type: ip, to: status_code }
+
+  E27:
+    event_id: E27
+    event_template: "reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!"
+    class_uid: 4007
+    category_uid: 4
+    activity_id: 99
+    type_uid: 400799
+    slots:
+      - { index: 0, type: ip, to: src_endpoint.ip }
+      - { index: 1, type: hostname, to: src_endpoint.hostname }
